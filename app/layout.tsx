@@ -24,7 +24,7 @@ export const metadata: Metadata = {
       "Track progress, save sticky-note quotes, and stay focused on iPhone and iPad.",
     url: "https://www.chapterly.xyz",
     siteName: "Chapterly",
-    images: [{ url: "/v2/iphone-home.png", width: 1290, height: 2796 }],
+    images: [{ url: "/v12/iphone-home.png", width: 1206, height: 2622 }],
     type: "website",
   },
   icons: {

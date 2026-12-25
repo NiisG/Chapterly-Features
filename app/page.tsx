@@ -13,7 +13,6 @@ import {
   BookOpen,
   Quote,
   ChevronDown,
-  LayoutGrid,
   Palette,
   Mountain,
   Mic,
@@ -32,6 +31,57 @@ function cn(...inputs: ClassValue[]) {
 
 const APP_STORE_URL = "https://apps.apple.com/ca/app/chapterly/id6755092891";
 
+/** Crisp, realistic iPhone hardware bezel wrapping raw app screenshots */
+function IPhoneFrame({
+  src,
+  alt,
+  className,
+}: {
+  src: string;
+  alt: string;
+  className?: string;
+}) {
+  return (
+    <div
+      className={cn(
+        "relative rounded-[2.6rem] bg-stone-950 p-[9px] shadow-[0_28px_70px_rgba(0,0,0,0.22)] ring-1 ring-stone-700/60",
+        className,
+      )}
+    >
+      <div className="relative rounded-[2.1rem] overflow-hidden bg-white">
+        <img src={src} alt={alt} className="w-full h-auto block select-none" />
+      </div>
+    </div>
+  );
+}
+
+/** Crisp, realistic iPad Pro hardware bezel wrapping raw iPad screenshots */
+function IPadFrame({
+  src,
+  alt,
+  landscape = false,
+  className,
+}: {
+  src: string;
+  alt: string;
+  landscape?: boolean;
+  className?: string;
+}) {
+  return (
+    <div
+      className={cn(
+        "relative rounded-[2rem] bg-stone-900 p-[11px] shadow-[0_30px_80px_rgba(0,0,0,0.5)] ring-1 ring-white/15",
+        landscape ? "max-w-[740px] w-full" : "max-w-[460px] w-full",
+        className,
+      )}
+    >
+      <div className="relative rounded-[1.35rem] overflow-hidden bg-stone-950">
+        <img src={src} alt={alt} className="w-full h-auto block select-none" />
+      </div>
+    </div>
+  );
+}
+
 const SHOWCASE_TABS = [
   {
     id: "home",
@@ -40,42 +90,57 @@ const SHOWCASE_TABS = [
     eyebrow: "DAILY READING HUB",
     title: "Pick up right where you left off.",
     description:
-      "Jump straight into your active books, log pages in one tap, browse your Up Next shelf, and shuffle Daily Wisdom quotes tailored to your library.",
-    image: "/v2/iphone-home.png",
+      "Jump straight into your active books, log pages in one tap, browse your Up Next shelf, and shuffle Daily Wisdom highlights.",
+    image: "/v12/iphone-home.png",
     bullets: [
       "One-tap page logging & live streak badge",
       "Horizontal Up Next shelf with auto-generated covers",
-      "Tap-to-shuffle Daily Wisdom highlights",
+      "Tap-to-shuffle Daily Wisdom quotes",
     ],
   },
   {
-    id: "books",
-    label: "My Books",
-    icon: LayoutGrid,
-    eyebrow: "EDITORIAL BOOKSHELF",
-    title: "Your library, beautifully organized.",
+    id: "book",
+    label: "Book Details",
+    icon: BookOpen,
+    eyebrow: "TRACK EVERY PAGE",
+    title: "Your reading progress, visualized.",
     description:
-      "Switch effortlessly between multi-column grid and list views. Filter by Reading, Completed, or Future with real-time progress bars and reading stats.",
-    image: "/v2/iphone-books.png",
+      "See live completion percentage, target finish dates, 14-day & full-year activity charts, and tap the cover to open quotes in 3D.",
+    image: "/v12/iphone-book-details.png",
     bullets: [
-      "Adaptive 2, 3 & 4-column grid across iPhone and iPad",
-      "Instant search by title or author",
-      "Smooth status & page-count editor",
+      "Theme-matched radiant hero & progress bar",
+      "14-day daily bar graph + full-year heatmap toggle",
+      "Slow-motion 3D book-opening quote flipbook",
     ],
   },
   {
     id: "quotes",
-    label: "Quotes",
+    label: "Quotes & Share",
     icon: Quote,
     eyebrow: "STICKY-NOTE WISDOM",
-    title: "Capture quotes that actually stay with you.",
+    title: "Capture and share quotes effortlessly.",
     description:
-      "Save highlights on tactile sticky-note cards with page tags, voice dictation, and full Dark Mode support. Share branded quote cards to X and Instagram in a tap.",
-    image: "/v2/iphone-quotes.png",
+      "Save highlights on pastel sticky-note cards with page tags and voice dictation, then export branded Square or Portrait quote cards for X and Instagram.",
+    image: "/v12/iphone-share.png",
     bullets: [
       "1-tap full quote reader & branded Post Card studio",
       "Filter highlights by book or search by page number",
-      "Slow-motion 3D book-opening quote flipbook",
+      "Full Light & Dark Mode sticky-note palettes",
+    ],
+  },
+  {
+    id: "focus",
+    label: "Focus Trek",
+    icon: Mountain,
+    eyebrow: "ABC TREK POMODORO",
+    title: "Climb to Annapurna Base Camp as you read.",
+    description:
+      "Turn every deep reading session into a visual trek from Nayapul to the 4,130m summit, complete with a Teahouse Rest & Recharge break mode.",
+    image: "/v12/iphone-focus.png",
+    bullets: [
+      "Glowing Himalayan trail with numbered camp markers",
+      "15m, 30m, 45m & 60m quick session presets",
+      "Teahouse Rest mode with animated battery recharge",
     ],
   },
   {
@@ -85,12 +150,12 @@ const SHOWCASE_TABS = [
     eyebrow: "5 EDITORIAL PALETTES",
     title: "Designed for morning light and midnight reading.",
     description:
-      "Choose from iOS 27, Warm Paper, Forest Calm, Indigo Ink, and Rose Editorial — each handcrafted for both Light and Dark Mode with animated radiant transitions.",
-    image: "/v2/iphone-themes.png",
+      "Switch between iOS 27, Warm Paper, Forest Calm, Indigo Ink, and Rose Editorial — each handcrafted for Light, Dark, and System modes.",
+    image: "/v12/iphone-themes.png",
     bullets: [
       "5 curated palettes with Light, Dark & System modes",
-      "Theme-matched sticky notes and book hero gradients",
-      "Instant preference sync across your sessions",
+      "Animated radiant theme transitions",
+      "Synced across every tab, sheet, and sticky note",
     ],
   },
 ] as const;
@@ -99,7 +164,7 @@ const FEATURE_GRID = [
   {
     icon: Mountain,
     title: "ABC Trek Focus Timer",
-    text: "Climb from Nayapul to Annapurna Base Camp as you read, with 15–60 min focus presets and a Teahouse Rest recharge mode.",
+    text: "Climb from Nayapul to Annapurna Base Camp as you read, with 15–60 min presets and a Teahouse Rest recharge mode.",
   },
   {
     icon: BookOpen,
@@ -109,7 +174,7 @@ const FEATURE_GRID = [
   {
     icon: Share2,
     title: "Shareable Quote Cards",
-    text: "Export high-resolution Square (1:1) or Portrait (4:5) quote cards with Chapterly branding for X and Instagram.",
+    text: "Export crisp Square (1:1) or Portrait (4:5) quote cards with Chapterly branding for X and Instagram.",
   },
   {
     icon: Palette,
@@ -131,11 +196,11 @@ const FEATURE_GRID = [
 const FAQS = [
   {
     q: "Is Chapterly available on both iPhone and iPad?",
-    a: "Yes! Chapterly v2.0 is a universal iPhone and iPad app with full portrait and landscape support, multi-column bookshelves, and side-by-side book details on iPad.",
+    a: "Yes! Chapterly 1.2 is a universal iPhone and iPad app with full portrait and landscape support, multi-column bookshelves, and spacious 3- and 4-column sticky-note boards on iPad.",
   },
   {
     q: "Is Chapterly free to use?",
-    a: "Yes — you can download Chapterly for free on the App Store and start building your library, saving quotes, and using the focus timer right away.",
+    a: "Yes — download Chapterly for free on the App Store and start building your library, saving quotes, and climbing with the ABC Trek focus timer right away.",
   },
   {
     q: "Does my library sync across my iPhone and iPad?",
@@ -174,9 +239,9 @@ function ScrollReveal({
 
 export default function ChapterlyLanding() {
   const [activeTab, setActiveTab] = useState(0);
-  const [ipadOrientation, setIpadOrientation] = useState<
-    "portrait" | "landscape"
-  >("portrait");
+  const [ipadView, setIpadView] = useState<"portrait" | "landscape" | "focus">(
+    "portrait",
+  );
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const heroRef = useRef<HTMLDivElement>(null);
@@ -184,14 +249,14 @@ export default function ChapterlyLanding() {
     target: heroRef,
     offset: ["start start", "end start"],
   });
-  const centerY = useTransform(scrollYProgress, [0, 1], [0, -32]);
-  const sideY = useTransform(scrollYProgress, [0, 1], [0, 24]);
+  const centerY = useTransform(scrollYProgress, [0, 1], [0, -28]);
+  const sideY = useTransform(scrollYProgress, [0, 1], [0, 22]);
 
   const currentTab = SHOWCASE_TABS[activeTab];
 
   return (
     <div className="min-h-screen bg-[#FAF9F6] text-stone-900 selection:bg-stone-900 selection:text-white overflow-x-hidden">
-      {/* --- FLOATING NAVBAR (Wabi-inspired minimal editorial nav) --- */}
+      {/* --- FLOATING NAVBAR --- */}
       <header className="fixed top-0 inset-x-0 z-50 px-4 pt-4">
         <div className="max-w-5xl mx-auto flex items-center justify-between h-14 px-4 md:px-5 rounded-full bg-white/80 backdrop-blur-xl border border-stone-200/80 shadow-[0_8px_30px_rgba(0,0,0,0.04)]">
           <Link href="/" className="flex items-center gap-2.5">
@@ -206,7 +271,10 @@ export default function ChapterlyLanding() {
           </Link>
 
           <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-stone-600">
-            <a href="#showcase" className="hover:text-stone-900 transition-colors">
+            <a
+              href="#showcase"
+              className="hover:text-stone-900 transition-colors"
+            >
               Features
             </a>
             <a href="#ipad" className="hover:text-stone-900 transition-colors">
@@ -241,9 +309,8 @@ export default function ChapterlyLanding() {
           ref={heroRef}
           className="relative pt-32 md:pt-40 pb-20 md:pb-28 px-4 overflow-hidden"
         >
-          {/* Ambient Soft Radial Glow */}
           <div className="pointer-events-none absolute inset-0 -z-10">
-            <div className="absolute top-[-120px] left-1/2 -translate-x-1/2 w-[720px] h-[420px] rounded-full bg-gradient-to-b from-amber-100/70 via-rose-100/40 to-transparent blur-3xl" />
+            <div className="absolute top-[-120px] left-1/2 -translate-x-1/2 w-[760px] h-[440px] rounded-full bg-gradient-to-b from-amber-100/70 via-rose-100/40 to-transparent blur-3xl" />
           </div>
 
           <div className="max-w-5xl mx-auto text-center">
@@ -254,7 +321,7 @@ export default function ChapterlyLanding() {
               className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-stone-200/90 shadow-xs text-xs font-semibold text-stone-700 mb-6"
             >
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              Version 2.0 · Now on iPhone &amp; iPad
+              Version 1.2 · Now on iPhone &amp; iPad
             </motion.div>
 
             <motion.h1
@@ -300,13 +367,13 @@ export default function ChapterlyLanding() {
                 href="#showcase"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-13 px-7 py-3.5 rounded-full bg-white text-stone-800 font-semibold text-base border border-stone-200 hover:bg-stone-50 active:scale-95 transition-all"
               >
-                Explore v2.0
+                Explore v1.2
               </a>
             </motion.div>
 
-            {/* HERO 3-CARD FAN SHOWCASE */}
+            {/* HERO 3-DEVICE FAN (CLEAN REAL CSS IPHONE BEZELS) */}
             <div className="relative max-w-4xl mx-auto flex items-end justify-center pt-4">
-              {/* Left Card */}
+              {/* Left iPhone — Sticky-Note Quotes */}
               <motion.div
                 style={{ y: sideY }}
                 initial={{ opacity: 0, x: 40, rotate: 0 }}
@@ -316,16 +383,15 @@ export default function ChapterlyLanding() {
                   delay: 0.35,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="hidden sm:block w-[220px] md:w-[265px] -mr-10 mb-4 rounded-[2rem] overflow-hidden shadow-2xl border border-stone-200/80 bg-white origin-bottom-right"
+                className="hidden sm:block w-[210px] md:w-[248px] -mr-8 mb-4 origin-bottom-right"
               >
-                <img
-                  src="/v2/iphone-books.png"
-                  alt="Chapterly My Books bookshelf"
-                  className="w-full h-auto block"
+                <IPhoneFrame
+                  src="/v12/iphone-quotes.png"
+                  alt="Chapterly Sticky-Note Quotes"
                 />
               </motion.div>
 
-              {/* Center Hero Card */}
+              {/* Center iPhone — Home Dashboard */}
               <motion.div
                 style={{ y: centerY }}
                 initial={{ opacity: 0, y: 40, scale: 0.95 }}
@@ -335,16 +401,15 @@ export default function ChapterlyLanding() {
                   delay: 0.2,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="relative z-20 w-[260px] sm:w-[270px] md:w-[310px] rounded-[2.25rem] overflow-hidden shadow-[0_30px_80px_rgba(0,0,0,0.18)] border border-stone-200/90 bg-white"
+                className="relative z-20 w-[240px] sm:w-[258px] md:w-[290px]"
               >
-                <img
-                  src="/v2/iphone-home.png"
+                <IPhoneFrame
+                  src="/v12/iphone-home.png"
                   alt="Chapterly Home Dashboard"
-                  className="w-full h-auto block"
                 />
               </motion.div>
 
-              {/* Right Card */}
+              {/* Right iPhone — ABC Trek Focus Timer */}
               <motion.div
                 style={{ y: sideY }}
                 initial={{ opacity: 0, x: -40, rotate: 0 }}
@@ -354,12 +419,11 @@ export default function ChapterlyLanding() {
                   delay: 0.35,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="hidden sm:block w-[220px] md:w-[265px] -ml-10 mb-4 rounded-[2rem] overflow-hidden shadow-2xl border border-stone-200/80 bg-white origin-bottom-left"
+                className="hidden sm:block w-[210px] md:w-[248px] -ml-8 mb-4 origin-bottom-left"
               >
-                <img
-                  src="/v2/iphone-quotes.png"
-                  alt="Chapterly Sticky-Note Quotes"
-                  className="w-full h-auto block"
+                <IPhoneFrame
+                  src="/v12/iphone-focus.png"
+                  alt="Chapterly ABC Trek Focus Timer"
                 />
               </motion.div>
             </div>
@@ -367,18 +431,21 @@ export default function ChapterlyLanding() {
         </section>
 
         {/* --- INTERACTIVE SHOWCASE TABS --- */}
-        <section id="showcase" className="py-20 md:py-28 px-4 bg-white border-y border-stone-200/60">
+        <section
+          id="showcase"
+          className="py-20 md:py-28 px-4 bg-white border-y border-stone-200/60"
+        >
           <ScrollReveal className="max-w-5xl mx-auto">
             <div className="text-center max-w-2xl mx-auto mb-10 md:mb-14">
               <p className="text-xs font-bold tracking-[0.18em] uppercase text-stone-400 mb-3">
                 Crafted for Deep Readers
               </p>
               <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-stone-950 mb-4">
-                Every screen, reimagined.
+                Every screen, thoughtfully designed.
               </h2>
               <p className="text-stone-600 text-base md:text-lg">
-                Tap through Chapterly v2.0 to see how your books, highlights,
-                and themes come together.
+                Tap through Chapterly 1.2 to explore how your books, highlights,
+                focus climbs, and themes work together.
               </p>
             </div>
 
@@ -430,12 +497,11 @@ export default function ChapterlyLanding() {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: -12, scale: 0.96 }}
                     transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-                    className="w-[245px] sm:w-[275px] rounded-[2rem] overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.14)] border border-stone-200/80 bg-white"
+                    className="w-[235px] sm:w-[265px]"
                   >
-                    <img
+                    <IPhoneFrame
                       src={currentTab.image}
                       alt={currentTab.title}
-                      className="w-full h-auto block"
                     />
                   </motion.div>
                 </AnimatePresence>
@@ -492,26 +558,32 @@ export default function ChapterlyLanding() {
                     Designed for iPad, portrait &amp; landscape.
                   </h2>
                   <p className="text-stone-400 text-base md:text-lg">
-                    Enjoy spacious multi-column bookshelves, 3-column sticky
-                    notes, and side-by-side book details that adapt smoothly as
-                    you rotate.
+                    Enjoy spacious multi-column bookshelves, 4-column sticky
+                    notes, and immersive focus climbs that adapt smoothly as you
+                    rotate.
                   </p>
                 </div>
 
-                {/* Orientation Switcher */}
+                {/* Orientation & View Switcher */}
                 <div className="inline-flex p-1 rounded-full bg-white/10 border border-white/10 self-start md:self-auto">
-                  {(["portrait", "landscape"] as const).map((mode) => (
+                  {(
+                    [
+                      { id: "portrait", label: "Portrait" },
+                      { id: "landscape", label: "Landscape" },
+                      { id: "focus", label: "Focus Trek" },
+                    ] as const
+                  ).map((mode) => (
                     <button
-                      key={mode}
-                      onClick={() => setIpadOrientation(mode)}
+                      key={mode.id}
+                      onClick={() => setIpadView(mode.id)}
                       className={cn(
-                        "px-4 py-2 rounded-full text-xs font-semibold capitalize transition-all",
-                        ipadOrientation === mode
+                        "px-4 py-2 rounded-full text-xs font-semibold transition-all",
+                        ipadView === mode.id
                           ? "bg-white text-stone-950 shadow-sm"
                           : "text-stone-300 hover:text-white",
                       )}
                     >
-                      {mode}
+                      {mode.label}
                     </button>
                   ))}
                 </div>
@@ -520,26 +592,23 @@ export default function ChapterlyLanding() {
               <div className="relative z-10 flex justify-center">
                 <AnimatePresence mode="wait">
                   <motion.div
-                    key={ipadOrientation}
+                    key={ipadView}
                     initial={{ opacity: 0, scale: 0.96 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.96 }}
                     transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                    className={cn(
-                      "rounded-3xl overflow-hidden border border-white/15 shadow-[0_24px_70px_rgba(0,0,0,0.5)]",
-                      ipadOrientation === "portrait"
-                        ? "max-w-[440px] w-full"
-                        : "max-w-[760px] w-full",
-                    )}
+                    className="w-full flex justify-center"
                   >
-                    <img
+                    <IPadFrame
                       src={
-                        ipadOrientation === "portrait"
-                          ? "/v2/ipad-portrait.png"
-                          : "/v2/ipad-landscape.png"
+                        ipadView === "portrait"
+                          ? "/v12/ipad-books.png"
+                          : ipadView === "landscape"
+                            ? "/v12/ipad-landscape-quotes.png"
+                            : "/v12/ipad-focus.png"
                       }
-                      alt={`Chapterly on iPad (${ipadOrientation})`}
-                      className="w-full h-auto block"
+                      alt={`Chapterly on iPad (${ipadView})`}
+                      landscape={ipadView === "landscape"}
                     />
                   </motion.div>
                 </AnimatePresence>
@@ -548,7 +617,7 @@ export default function ChapterlyLanding() {
           </ScrollReveal>
         </section>
 
-        {/* --- FEATURE GRID (PamPam-inspired clean 2-col editorial icons) --- */}
+        {/* --- FEATURE GRID --- */}
         <section className="py-16 md:py-24 px-4 bg-white border-y border-stone-200/60">
           <ScrollReveal className="max-w-5xl mx-auto">
             <div className="max-w-xl mb-12 md:mb-16">
@@ -679,13 +748,22 @@ export default function ChapterlyLanding() {
             </div>
 
             <div className="flex flex-wrap items-center justify-center gap-6">
-              <Link href="/privacy" className="hover:text-white transition-colors">
+              <Link
+                href="/privacy"
+                className="hover:text-white transition-colors"
+              >
                 Privacy Policy
               </Link>
-              <Link href="/terms" className="hover:text-white transition-colors">
+              <Link
+                href="/terms"
+                className="hover:text-white transition-colors"
+              >
                 Terms of Use
               </Link>
-              <Link href="/support" className="hover:text-white transition-colors">
+              <Link
+                href="/support"
+                className="hover:text-white transition-colors"
+              >
                 Support
               </Link>
               <a

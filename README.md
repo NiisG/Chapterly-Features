@@ -1,60 +1,34 @@
-# Chapterly Features 📚
+# Chapterly Website (`chapterly.xyz`)
 
-> Feature tracking and development roadmap for [Chapterly](https://apps.apple.com/ca/app/chapterly/id6755092891)
+Official marketing, legal, and support site for **Chapterly** — your reading companion on iPhone and iPad, built with **Next.js 16.5**, **React 19**, **Tailwind CSS**, and **Framer Motion**.
 
-**Chapterly** is a beautiful iOS reading companion app that helps book lovers organize their library, save meaningful quotes, and track their reading journey.
+- Live Site: [https://www.chapterly.xyz](https://www.chapterly.xyz)
+- App Store: [Chapterly on the App Store](https://apps.apple.com/ca/app/chapterly/id6755092891)
+- Support: [chapterly01@gmail.com](mailto:chapterly01@gmail.com)
 
-## 📱 About Chapterly
-
-**Your books & quotes, organized**
-
-Chapterly provides a simple and elegant reading experience for book lovers. Discover and enjoy your favorite books anytime, anywhere. Read, organize, and personalize your digital library with ease.
-
-
-- **Category:** Books, Productivity
-- **Status:** Live on App Store
-- **App Store:** [Download Chapterly](https://apps.apple.com/ca/app/chapterly/id6755092891)
-
-## 🖼️ Screenshots
-
-<div align="center">
-  <img src="assets/Home.png" width="300" alt="Home Screen" />
-  <img src="assets/Book.png" width="300" alt="Book Detail" />
-</div>
-
-## ✨ Current Features
-
-- 📖 **Personal Library Management** - Add and organize your book collection
-- 💬 **Quote Saving** - Capture and save memorable quotes from your books
-- 📊 **Reading Statistics** - Track currently reading books and monthly progress
-- 🎨 **Beautiful UI** - Clean, modern interface with intuitive navigation
-- 🔖 **Reading Status** - Mark books with different reading statuses
-- 📄 **Book Details** - View comprehensive information about each book
-
-## 🚀 Features In Development
-
-Track all features, bugs, and improvements in [GitHub Issues](../../issues).
-
-### Quick Links
-- 📋 [View All Open Issues](../../issues)
-- ✨ [Feature Requests](../../issues?q=is%3Aissue+is%3Aopen+label%3Aenhancement)
-- 🐛 [Bug Reports](../../issues?q=is%3Aissue+is%3Aopen+label%3Abug)
-- 🚀 [In Progress](../../issues?q=is%3Aissue+is%3Aopen+label%3Ain-progress)
-
-### Current Focus
-See the [Project Board](../../projects) for a visual overview of what's being worked on.
-
-## 📝 Completed Features
-
-- ✅ Initial App Store release
-- ✅ Core library management
-- ✅ Quote saving functionality
-- ✅ Reading statistics dashboard
-- ✅ Beautiful, intuitive UI
-- ✅ Book status tracking
 ---
 
-<div align="center">
-  <sub>Built with ❤️ for book lovers everywhere</sub>
-</div>
+## What's New in Version 1.2.0
 
+- **Redesigned Landing Page**: Editorial hero with scroll-parallax CSS iPhone bezels, interactive 5-tab feature explorer (`Home`, `Book Details`, `Quotes & Share`, `ABC Trek Focus`, `5 Themes`), and a dedicated dark-mode **Designed for iPad** Portrait/Landscape switcher using real `v1.2.0` screenshots.
+- **First-Party Legal & Support Pages** (replacing external Notion pages):
+  - `/privacy` — Updated Privacy Policy covering Clerk auth, Convex sync, optional camera/mic permissions, and instant account deletion.
+  - `/terms` — Updated Terms of Use (including App Store subscription/EULA readiness).
+  - `/support` — Dedicated App Store Support page (`chapterly01@gmail.com` and `@Chapterly_`).
+- **Upgraded Dependencies**: Updated to Next.js `16.5.3`, latest React 19, Framer Motion, Lucide React, and `@vercel/analytics` with `0` vulnerabilities.
+
+---
+
+## Local Development
+
+```bash
+npm install
+npm run dev
+```
+
+Build for production:
+
+```bash
+npm run build
+npm start
+```

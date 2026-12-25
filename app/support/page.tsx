@@ -46,7 +46,7 @@ export default function SupportPage() {
 
           <div className="grid sm:grid-cols-2 gap-4 mb-10">
             <a
-              href="mailto:gautamniish@gmail.com?subject=Chapterly%20Support"
+              href="mailto:chapterly01@gmail.com?subject=Chapterly%20Support"
               className="p-6 rounded-2xl bg-[#FAF9F6] border border-stone-200/80 hover:border-stone-400 transition-colors flex flex-col gap-3"
             >
               <div className="w-10 h-10 rounded-xl bg-stone-950 text-white flex items-center justify-center">
@@ -54,7 +54,7 @@ export default function SupportPage() {
               </div>
               <div>
                 <h2 className="font-bold text-stone-950 mb-1">Email Support</h2>
-                <p className="text-sm text-stone-600">gautamniish@gmail.com</p>
+                <p className="text-sm text-stone-600">chapterly01@gmail.com</p>
               </div>
             </a>
 
